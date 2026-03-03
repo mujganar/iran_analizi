@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İran Operasyonu: Tarihsel Arka Plan, Güncel Tablo ve Türkiye İçin Olasılıklar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --mid: #444;
+    --soft: #666;
+    --rule: #ccc;
+    --accent: #8b1a1a;
+    --accent-light: #f5eded;
+    --bg: #faf9f7;
+    --paper: #fff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .cover {
+    background: var(--ink);
+    color: #f0ece4;
+    padding: 70px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 280px; height: 100%;
+    background: var(--accent);
+    opacity: 0.18;
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .cover-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 28px;
+  }
+
+  .cover h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 680px;
+    margin-bottom: 18px;
+  }
+
+  .cover-sub {
+    font-size: 16px;
+    color: #bbb;
+    font-style: italic;
+    max-width: 580px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .cover-meta {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+    border-top: 1px solid #333;
+    padding-top: 18px;
+  }
+
+  .toc-wrapper {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 50px 60px;
+  }
+
+  .toc-title {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 22px;
+  }
+
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--rule);
+    font-size: 15px;
+  }
+
+  .toc li::before {
+    content: counter(toc, upper-roman);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 28px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 60px 80px;
+  }
+
+  .section {
+    margin-top: 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .section-num {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .subsection {
+    margin-top: 36px;
+  }
+
+  .subsection h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  p {
+    margin-bottom: 16px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .pullquote {
+    border-left: 4px solid var(--accent);
+    margin: 30px 0;
+    padding: 18px 24px;
+    background: var(--accent-light);
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: #3a1a1a;
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 28px 0;
+  }
+
+  .scenario-card {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .scenario-card.high { border-top: 4px solid #c0392b; }
+  .scenario-card.med  { border-top: 4px solid #e67e22; }
+  .scenario-card.low  { border-top: 4px solid #2980b9; }
+  .scenario-card.pos  { border-top: 4px solid #27ae60; }
+
+  .scenario-head {
+    padding: 14px 18px 10px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .scenario-card.high .scenario-head { background: #fdf2f2; color: #c0392b; }
+  .scenario-card.med  .scenario-head { background: #fef9f0; color: #d35400; }
+  .scenario-card.low  .scenario-head { background: #eaf4fb; color: #2471a3; }
+  .scenario-card.pos  .scenario-head { background: #eafaf1; color: #1e8449; }
+
+  .scenario-body {
+    padding: 14px 18px 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--mid);
+  }
+
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    margin: 24px 0;
+  }
+
+  .risk-table th {
+    background: var(--ink);
+    color: #f0ece4;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .risk-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+
+  .risk-table tr:nth-child(even) td { background: #f9f9f9; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .tag-red   { background: #fde8e8; color: #c0392b; }
+  .tag-orange{ background: #fef0e0; color: #d35400; }
+  .tag-blue  { background: #e8f4fd; color: #2471a3; }
+  .tag-green { background: #e8f8ef; color: #1e8449; }
+
+  .timeline {
+    position: relative;
+    margin: 28px 0;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), #ccc);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-text {
+    font-size: 15px;
+    color: var(--mid);
+  }
+
+  .sources-section {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .sources-title {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 22px;
+  }
+
+  .source-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .source-num {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 24px;
+    font-size: 12px;
+    padding-top: 1px;
+  }
+
+  .source-text { color: var(--mid); }
+  .source-text a { color: var(--accent); text-decoration: none; }
+  .source-text a:hover { text-decoration: underline; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 40px 0;
+  }
+
+  @media (max-width: 680px) {
+    .cover { padding: 40px 24px 36px; }
+    .cover h1 { font-size: 26px; }
+    .toc-wrapper, .container { padding-left: 24px; padding-right: 24px; }
+    .scenario-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Jeopolitik Analiz Raporu · Mart 2026</div>
+  <h1>İran Operasyonu: Tarihsel Arka Plan, Bölgesel Yeniden Yapılanma ve Türkiye İçin Olasılıklar</h1>
+  <p class="cover-sub">ABD–İsrail'in İran'a müdahalesi, Irak ve Suriye'nin ardından Ortadoğu'da üçüncü büyük kırılma noktasını temsil ediyor. Bu rapor, onlarca yıllık stratejik çerçeveyi, 28 Şubat 2026 operasyonunu ve Türkiye için ortaya çıkan olasılıkları derinlemesine ele almaktadır.</p>
+  <div class="cover-meta">Araştırma: Claude Sonnet 4.6 · Kaynak Sayısı: 20+ · Hazırlanış: 3 Mart 2026</div>
+</div>
+
+<!-- TOC -->
+<div class="toc-wrapper">
+  <div class="toc-title">İçindekiler</div>
+  <nav class="toc">
+    <ol>
+      <li>Stratejik Arka Plan: ABD–İsrail'in Uzun Dönem Ortadoğu Planı</li>
+      <li>Irak'tan Suriye'ye: Parçalama Pratiği</li>
+      <li>İran Operasyonu: 28 Şubat 2026'da Ne Oldu?</li>
+      <li>Türkiye'nin Konumu: Denge Politikası ve Gerçekler</li>
+      <li>Türkiye İçin Riskler: Ekonomi, Güvenlik ve Jeopolitik</li>
+      <li>Olasılık Senaryoları ve Çıktıları</li>
+      <li>Sonuç: Türkiye'nin Hamlesi Ne Olmalı?</li>
+      <li>Kaynaklar</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="container">
+
+  <!-- BÖLÜM I -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm I</span>
+      <h2 class="section-title">Stratejik Arka Plan: ABD–İsrail'in Uzun Dönem Ortadoğu Planı</h2>
+    </div>
+
+    <p>Bugün yaşananları anlamak için onlarca yıl geriye gitmek gerekir. ABD'nin Ortadoğu politikasının temelinde Soğuk Savaş döneminden bu yana değişmeyen birkaç sabit yatar: İsrail'in güvenliğini garanti altına almak, bölgedeki enerji kaynaklarına ve transit koridorlarına egemen olmak, Amerikan anakarasına yönelik tehditleri kaynağında bastırmak ve Rusya ile Çin'in bölgesel etkisini kırmak.</p>
+
+    <p>İsrail cephesinde ise 1982'de İsrailli analist Oded Yinon tarafından kaleme alınan ve uzun süre gizli kalan bir strateji belgesi, akademik çevrelerde hâlâ tartışılmaktadır. Yinon Planı'nın temel argümanı şudur: İsrail'in uzun vadeli güvenliği ancak çevresindeki Arap ve İslam devletlerinin etnik, mezhepsel ve bölgesel hatlar boyunca parçalanmasıyla sağlanabilir. Planın 1982'de hedef aldığı altı ülkedeki sonraki siyasi ve coğrafi gelişmelerin büyük ölçüde bu şemayla örtüştüğünü savunan akademik çalışmalar mevcuttur.</p>
+
+    <div class="pullquote">
+      "Biz işimizi bitirdiğimizde hükümetinizi devralın. Bu, belki de nesiller boyu elinize geçecek tek fırsat." — Donald Trump, 28 Şubat 2026, İran halkına hitaben
+    </div>
+
+    <p>2003 Irak işgaliyle somutlaşmaya başlayan bu strateji, 2006 Lübnan savaşı sırasında dönemin ABD Dışişleri Bakanı Condoleezza Rice'ın "Yeni Ortadoğu'nun doğum sancıları" olarak nitelendirdiği çerçevede resmiyet kazandı. Ortadoğu'nun ABD ve İsrail çıkarlarına daha uygun biçimde yeniden şekillendirilmesi fikri, Republican ve Democrat yönetimlerin her ikisinde de belli ölçüde süreklilik kazanmıştır.</p>
+
+    <p>Trump'ın 2025 yılı sonunda Netanyahu ile Mar-a-Lago'da gerçekleştirdiği görüşme, operasyonun son fazı için bir dönüm noktası oldu. Netanyahu'nun İran'ın balistik füze programını ve nükleer kapasitesini yeniden canlandırma çabalarına ilişkin istihbaratı paylaştığı bu görüşmede, Trump'ın İsrail'e açık destek taahhüdü verdiği bildirildi.</p>
+  </div>
+
+  <!-- BÖLÜM II -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm II</span>
+      <h2 class="section-title">Irak'tan Suriye'ye: Parçalama Pratiği</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2003</div>
+        <div class="timeline-text">ABD liderliğindeki koalisyon, Irak'ı işgal etti. Saddam Hüseyin rejiminin çöküşünün ardından Irak, Sünni–Şii–Kürt ekseninde fiilen bölünmüş bir yapıya dönüştü. İran, Şii güçler üzerinden Irak'ta kalıcı bir nüfuz alanı inşa etti. Bu süreç, Washington'ın bir yandan İran'ı çevrelemeyi, öte yandan bölgesel parçalanmayı kolaylaştırmayı hedeflediği çift yönlü bir sonuç doğurdu.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2011–2015</div>
+        <div class="timeline-text">Suriye'de Arap Baharı ile başlayan isyan, kısa sürede vekalet savaşına dönüştü. ABD, bazı Körfez monarşileri ve Batılı güçler muhalif grupları desteklerken İran, Hizbullah ve Rusya Esad rejiminin yanında yer aldı. Suriye'nin yaklaşık bir milyon sivil hayatına ve büyük bir göç dalgasına mal olan bu çatışma, ülkeyi fiilen parçaladı.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023 – 7 Ekim</div>
+        <div class="timeline-text">Hamas'ın İsrail'e saldırısı, bölgesel dinamikleri köklü biçimde dönüştürdü. Akademisyen Vali Nasr bu saldırıyı "katastrofik bir başarı" olarak nitelendiriyor: Saldırı kısa vadede İsrail'e büyük zarar verirken, İsrail'in Hizbullah ve Suriye üzerinden İran'ı hedef almasını engelleyen savunma hattını fiilen çökertip İsrail'in önünü açtı.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2024</div>
+        <div class="timeline-text">İsrail, Lübnan'da Hizbullah'ı ağır darbe vurdu. Suriye'de Esad rejimi çöktü. İran'ın onlarca yıl inşa ettiği "direniş ekseni" — Hamas, Hizbullah, Şii milisler — büyük ölçüde parçalandı. İsrail'in önündeki dolaylı caydırıcılık unsurları tasfiye edildi.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Haziran 2025</div>
+        <div class="timeline-text">İsrail, Natanz, Fordo ve diğer İran nükleer tesisleri ile askeri hedeflerine kapsamlı bir ilk operasyon düzenledi. 12 günlük savaş olarak bilinen bu süreç, ateşkesle sona erdi ancak operasyona zemin hazırladı.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">28 Şubat 2026</div>
+        <div class="timeline-text">ABD ve İsrail, "Destansı Öfke" ve "Aslan Kükremesi" operasyonlarıyla ortak ve doğrudan askeri müdahaleye başladı. Hamaney dahil üst düzey İran askeri ve siyasi komuta kademesi hedef alındı.</div>
+      </div>
+    </div>
+
+    <p>Bu tarihlerin art arda dizilmesi, rastlantısal bir sıralamayı değil, sistematik bir zayıflatma stratejisini anlatmaktadır. Irak ile başlayan, Libya ve Suriye üzerinden genişleyen süreç, İran'ın nükleer programının tekrar hız kazanmasıyla nihai evresine taşındı.</p>
+  </div>
+
+  <!-- BÖLÜM III -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm III</span>
+      <h2 class="section-title">İran Operasyonu: 28 Şubat 2026'da Ne Oldu?</h2>
+    </div>
+
+    <div class="subsection">
+      <h3>Operasyonun Anatomisi</h3>
+      <p>ABD ve İsrail, 28 Şubat 2026 sabahı erken saatlerde İran'a eş zamanlı hava saldırısı başlattı. CIA ve İsrail istihbarat birimlerinin koordinasyonuyla hazırlanan bu operasyonda, aylarca süren izleme çalışması sonucunda İran'ın üst düzey karar alıcı kadrosunun nadiren bir arada bulunduğu an belirlendi. Normalde gece planlanmış olan operasyon, Hamaney'in gündüz saatlerinde koruma protokollerini esnettiğinin saptanması üzerine sabaha kaydırıldı.</p>
+
+      <p>İsrail Savunma Bakanı Katz'ın "Aslan Kükremesi" olarak adlandırdığı operasyonda İsrail Hava Kuvvetleri Tahran semalarında saldırı gerçekleştirirken, ABD'nin B-2 stealth bombardıman uçaklarının da dahil olduğu operasyonun ilk dalgasında 201 kişi hayatını kaybetti, 747 kişi yaralandı. İran Devrim Muhafızları Genel Komutanı, Genelkurmay Başkanı, Savunma Bakanı ve Hamaney'in danışmanları arasında pek çok isim hayatını kaybetti. Hamaney'in ofisinin ölümü yalanlamasına karşın İran devlet televizyonu ilerleyen saatlerde dini liderin "şehadete ulaştığını" duyurdu.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>İran'ın Misillemesi</h3>
+      <p>İran, "Gerçek Vaat 4" adlı kapsamlı misilleme operasyonuyla ABD'nin Körfez'deki üslerini, İsrail topraklarını, Katar'ı, BAE'yi, Bahreyn ve Kuveyt'i hedef aldı. BAE yalnızca Şubat-Mart sürecinde 132 füze ve 195 İHA'yı savunma sistemleriyle imha ettiğini açıkladı. İran Devrim Muhafızları ayrıca ABD'nin Abraham Lincoln uçak gemisine 4 balistik füzeyle saldırdığını duyurdu; ABD CENTCOM bu iddiayı yalanladı. Çatışmalar boyunca 3 ABD askeri hayatını kaybetti.</p>
+
+      <p>Tebriz Havalimanı'ndaki İran savaş uçakları da vurulurken Batı İran bölgeleri sistemli olarak hedef alındı. Kısa bir ateşkes denemesinin ardından saldırılar yeniden başladı.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>"Rejim Değişikliği" Operasyonu</h3>
+      <p>Operasyonun sivil ve askeri liderliği eş zamanlı hedef alması, bunun salt nükleer tesisleri imha etmekten öte bir "rejim değişikliği" savaşına dönüştüğünü açıkça ortaya koyuyordu. Trump'ın İran halkına yaptığı "hükümetinizi devralın" çağrısı bu çerçevede değerlendirildi. ABD Genelkurmay Başkanı Caine'in "Bu saldırı tek seferlik değildi, aylar sürebilir" açıklaması ise operasyonun niyet ve kapsamını net biçimde özetliyordu.</p>
+    </div>
+  </div>
+
+  <!-- BÖLÜM IV -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm IV</span>
+      <h2 class="section-title">Türkiye'nin Konumu: Denge Politikası ve Gerçekler</h2>
+    </div>
+
+    <p>Türkiye, operasyonun başlamasının hemen ardından dikkatli ama açık bir tutum sergiledi. Dışişleri Bakanlığı ilk saatlerde İran'ın egemenliğine yapılan saldırıyı kınayarak uluslararası hukuka aykırı her türlü eylemden "derin kaygı duyulduğunu" açıkladı; aynı zamanda İran'ın Körfez ülkelerine yönelik saldırılarını da kabul edilemez bulduğunu vurguladı. Arabuluculuğa hazır olduğunu ilan eden Ankara, tarafsız bir arabulucu olarak konumlanmaya çalıştı.</p>
+
+    <p>Cumhurbaşkanı Erdoğan, saldırıları "uluslararası hukukun apaçık ihlali" olarak nitelendirdi. Hamaney başta olmak üzere hayatını kaybeden İranlılar için taziye diledi ve "1639'dan beri sulh içinde olduğumuz İran halkı da bölgedeki diğer halklar gibi bizim kardeşimizdir" diyerek tarihsel çerçeveyi ortaya koydu. Erdoğan aynı zamanda İran'ın Körfez ülkelerine yönelik saldırılarından da kaygı duyduğunu belirterek bölgenin "ateş çemberine" sürüklenmemesi için diplomatik yoğunluğunu artıracağını ifade etti.</p>
+
+    <div class="pullquote">
+      "Kapalı kapılar ardında yazılan senaryoları biliyoruz. Kurulan tuzakları, sinsi hesapları gayet iyi biliyoruz. Hangi ham hayallerin peşinde koşulduğunu çok iyi biliyoruz." — Cumhurbaşkanı Erdoğan, 2 Mart 2026
+    </div>
+
+    <p>Erdoğan'ın bu satırları, Türkiye'nin kendisini uzun vadeli hesapların farkında, hazırlıklı ve potansiyel bir hedef olarak görmediğini değil, olası baskılara karşı dirayetli olduğunu ortaya koyuyordu.</p>
+
+    <div class="subsection">
+      <h3>ABD-İsrail Ekseninde Türkiye'nin Konumlanması</h3>
+      <p>ABD–İsrail–İran hattında Türkiye, kendi içinde çelişkili bir yapıda yer alıyor. Türkiye bir NATO üyesi olarak İncirlik Hava Üssü ve Malatya'daki Kürecik Radar Üssü'ne ev sahipliği yapıyor. Kürecik, 2012'de kurulan NATO erken uyarı tesisi olup verileri Romanya ve Polonya'daki THAAD sistemlerine iletmekte; İran bu üssü başından beri eleştiriyor. İncirlik ise resmiyette Türk üssü olup ABD kiracı statüsündedir.</p>
+
+      <p>Öte yandan Türkiye, İsrail politikasına sürekli eleştiriler yöneltiyor, İran ile 2025 yılı toplamında yaklaşık 5 milyar dolarlık ticaret hacmine sahip bulunuyor ve bölgede arabulucu bir güç olarak kendini konumlandırmaya çalışıyor. ABD–İran görüşmelerinin ilk etapta İstanbul'da planlandığı, son anda Maskat'a kaydırıldığı bilgisi, Türkiye'nin arabulucu rolünün sınırlarını da gösteriyor.</p>
+    </div>
+  </div>
+
+  <!-- BÖLÜM V -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm V</span>
+      <h2 class="section-title">Türkiye İçin Riskler: Ekonomi, Güvenlik ve Jeopolitik</h2>
+    </div>
+
+    <div class="subsection">
+      <h3>Ekonomik Riskler</h3>
+      <table class="risk-table">
+        <thead>
+          <tr>
+            <th>Risk Başlığı</th>
+            <th>Kısa Vade Etkisi</th>
+            <th>Uzun Vade Etkisi</th>
+            <th>Şiddet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Petrol fiyatları</td>
+            <td>Brent 73→82 dolar (ilk günde %7 artış)</td>
+            <td>Hürmüz kapanması: olası 100+ dolar/varil</td>
+            <td><span class="tag tag-red">Yüksek</span></td>
+          </tr>
+          <tr>
+            <td>TL kuru / enflasyon</td>
+            <td>Kur oynaklığı, TCMB önlemleri</td>
+            <td>Enerji şokunun enflasyona geçişkenliği</td>
+            <td><span class="tag tag-red">Yüksek</span></td>
+          </tr>
+          <tr>
+            <td>Turizm</td>
+            <td>THY bölgesel seferler iptal</td>
+            <td>Yaz sezonu rezervasyon kaybı riski</td>
+            <td><span class="tag tag-orange">Orta</span></td>
+          </tr>
+          <tr>
+            <td>İran ile dış ticaret</td>
+            <td>Sınır geçişleri yavaşladı</td>
+            <td>Rejim değişirse yaptırımlar kalkabilir (fırsat)</td>
+            <td><span class="tag tag-blue">İki yönlü</span></td>
+          </tr>
+          <tr>
+            <td>İranlıların konut yatırımı</td>
+            <td>Belirsizlik artı duraklama</td>
+            <td>2020-25'te 34 bin konut satın alındı; süreç sekteye uğrayabilir</td>
+            <td><span class="tag tag-orange">Orta</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Ekonomist Mahfi Eğilmez bu süreci "küresel ekonominin enerji damarının sıkılması" olarak tanımlarken, EDAM Direktörü Sinan Ülgen Türkiye'yi en doğrudan etkileyecek iki değişkeni petrol fiyatları ile turizm gelirleri olarak belirledi.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Güvenlik Riskleri</h3>
+      <p><strong>Göç baskısı:</strong> Şu an için İran'dan Türkiye'ye ciddi bir göç hareketi başlamış değil. Ancak uzmanlar, dış müdahalenin ardından iç çatışma başlar ve rejim sivil halka karşı şiddet kullanırsa — Irak 1991 ve Suriye 2011 örüntüsünde — dalganın Türkiye'ye yöneleceğini belirtiyor. İran'da bulunan yaklaşık 2 milyon Afgan mültecinin istikrarsızlık halinde Türkiye'ye yönelebileceği tahmin ediliyor.</p>
+
+      <p><strong>PKK/PJAK tehlikesi:</strong> İran'ın kuzey batısında faaliyet gösteren, PKK'nın İran kolu olarak kabul edilen PJAK ve diğer Kürt gruplar (İKDP dahil), ABD saldırılarından bir hafta önce "İran İslam Cumhuriyeti'ni devirmek" hedefiyle koalisyon oluşturduklarını duyurdu. İran'ın merkezi yapısının çökmesi, bu örgütler için önemli bir hareket alanı açabilir ve Türkiye'yi üçüncü bir Kürt cephesiyle yüzleştirmesi riski taşır; Irak ve Suriye'deki süreçlerin bir benzeri bu sefer doğu Türkiye sınırında yaşanabilir.</p>
+
+      <p><strong>Nükleer ve radyolojik risk:</strong> İran'daki nükleer tesislerin vuruluması halinde Türkiye'nin doğu sınırında radyasyon güvenliği tartışmaları gündeme gelebilir. AFAD ve TENMAK'ın bu konuda izleme yürüttüğü belirtildi.</p>
+
+      <p><strong>İncirlik ve Kürecik:</strong> Uzmanlar ve resmi Türk kaynakları, İran'ın bu üsleri hedef alma ihtimalini düşük görüyor. Gerekçe nettir: İncirlik bir Türk üssü olduğundan buraya yapılacak herhangi bir saldırı, NATO'nun 5. Maddesini devreye sokarak İran'ın tüm İttifak ile savaşa girmesi anlamına gelir.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Uzun Vadeli Jeopolitik Risk: İsrail'in Sonraki Hedefi Türkiye mi?</h3>
+      <p>Bu, en spekülatif ama en önemli sorulardan biri. Harvard ve Johns Hopkins'ten Prof. Vali Nasr bu meseleye dikkat çekiyor: İran'ın tasfiyesiyle birlikte İsrail için ana tehdit, İran değil, Türkiye–Suudi Arabistan–Mısır–Katar'ın oluşturabileceği Sünni blok olabilir. Netanyahu'nun "Radikal Sünni Ekseni" çıkışı ve İsrail'in Yunanistan ile Güney Kıbrıs ile kurduğu savunma ve enerji iş birliği hattının doğrudan Türkiye'yi dengelemeye yönelik olduğu değerlendiriliyor.</p>
+
+      <p>Erdoğan'ın "sinsi hesapları, kapalı kapılar ardında yazılan senaryoları biliyoruz" ifadesi, bu jeopolitik gerçekliğe bir göndermeydi.</p>
+    </div>
+  </div>
+
+  <!-- BÖLÜM VI -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm VI</span>
+      <h2 class="section-title">Olasılık Senaryoları ve Çıktıları</h2>
+    </div>
+
+    <p>Önümüzdeki süreçte birkaç farklı senaryo şekillenebilir. Bu senaryolar hem Türkiye'nin hamlelerini hem de bölgesel dengeyi doğrudan etkiler.</p>
+
+    <div class="scenario-grid">
+      <div class="scenario-card high">
+        <div class="scenario-head">⚠ Senaryo 1: İran'da İç Çatışma ve Uzun Savaş</div>
+        <div class="scenario-body">
+          Rejimin komuta kademesinin çöküşü ardından iç isyan çıkar, Devrim Muhafızları parçalanır, çeşitli gruplar iktidar boşluğu için mücadeleye girer. <br><br>
+          <strong>Türkiye için çıktı:</strong> Devasa göç dalgası, Doğu sınırında PKK/PJAK hareketlenmesi, enerji fiyatlarında kalıcı yükseliş, turizm sezonu kaybı. <span class="tag tag-red">Kritik Risk</span>
+        </div>
+      </div>
+
+      <div class="scenario-card med">
+        <div class="scenario-head">⚡ Senaryo 2: Hızlı Rejim Değişikliği</div>
+        <div class="scenario-body">
+          Yeni yönetim kısa sürede ABD ve Batı ile müzakereye oturur. İran üzerindeki yaptırımlar kaldırılır. Bölgede kısmi istikrar sağlanır. <br><br>
+          <strong>Türkiye için çıktı:</strong> İran ile ticaret patlar, Türkiye transit güzergah avantajı kazanır; ancak ABD–İsrail etkisinde yeni bir İran, bölgesel denklemleri değiştirir. <span class="tag tag-orange">Belirsiz</span>
+        </div>
+      </div>
+
+      <div class="scenario-card low">
+        <div class="scenario-head">🕊 Senaryo 3: Müzakere ve Ateşkes</div>
+        <div class="scenario-body">
+          Haziran 2025 örüntüsünde sınırlı çatışma ateşkes ve müzakere masasıyla biter. Türkiye arabulucu rolünde güçlenir. <br><br>
+          <strong>Türkiye için çıktı:</strong> Kısa vadeli ekonomik dalgalanma yönetilebilir kalır, Türkiye'nin diplomatik profili yükselir. <span class="tag tag-blue">Orta Risk</span>
+        </div>
+      </div>
+
+      <div class="scenario-card pos">
+        <div class="scenario-head">📈 Senaryo 4: Türkiye Stratejik Pivot</div>
+        <div class="scenario-body">
+          Kaos ortamında Türkiye bölgenin ana ticaret, enerji ve diplomasi merkezi haline gelir; Hürmüz krizinde Doğu Akdeniz hattının cazibesini artırır. <br><br>
+          <strong>Türkiye için çıktı:</strong> Stratejik jeopolitik kazanç, ancak mülteci ve güvenlik maliyetleri yönetim becerisini test eder. <span class="tag tag-green">Fırsat</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="subsection">
+      <h3>En Kritik Soru: Hürmüz Boğazı Kapanırsa?</h3>
+      <p>Küresel petrol ticaretinin yaklaşık dörtte biri ve LNG ticaretinin beşte biri Hürmüz Boğazı'ndan geçiyor. Fiili kapanma çoğu zaman resmi bir ilanla değil, savaş riski sigortalarının yükselmesiyle ve armatörlerin bölgeyi "yüksek riskli" ilan etmesiyle gerçekleşiyor. Bu senaryoda Türkiye Avrupa ile Asya arasındaki ticaret ve enerji akışı için bir alternatif koridor haline gelebilir; bu durum Türkiye'ye hem maliyet hem de stratejik bir fırsat kapısı açar.</p>
+    </div>
+  </div>
+
+  <!-- BÖLÜM VII -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">Bölüm VII</span>
+      <h2 class="section-title">Sonuç: Türkiye'nin Hamlesi Ne Olmalı?</h2>
+    </div>
+
+    <p>Türkiye, şu anda belki de son otuz yılın en kritik jeopolitik kavşağında. Etrafındaki her ülkede bir şekilde savaş veya derin istikrarsızlık var: Filistin, Suriye, Ukrayna ve şimdi İran. Bu coğrafi gerçeklik, Türkiye'yi hem büyük bir risk alanına hem de gerçek bir stratejik aktöre dönüştürüyor.</p>
+
+    <p>Mevcut tabloda Türkiye'nin avantajları şunlar: NATO üyeliği dolayısıyla İran'ın doğrudan hedef alamayacağı güvenlik kalkanı; her iki tarafla da açık iletişim kanalları; arabulucu güvenilirliği; jeopolitik transit konum ve gelişen savunma sanayii. Türkiye'nin zayıflıkları ise enerji dışa bağımlılığı, yüksek cari açık hassasiyeti, halihazırda 3 milyonu aşan mülteci yükü ve buna eklenebilecek olası İran göç dalgası.</p>
+
+    <p>Uzmanların işaret ettiği en önemli uzun vadeli risk, şu an İran odaklı görünen sürecin Türkiye'nin bölgesel nüfuzunu kırmayı hedeflediği bir sonraki aşamaya evrilip evrilmeyeceğidir. Nasr'ın vurguladığı gibi, İsrail için İran'dan sonraki hedef Sünni ittifak seçeneği olabilir; bu Türkiye'yi orta vadede yeni baskı ve dengeleme girişimleriyle yüzleştirebilir.</p>
+
+    <p>Bu ortamda Türkiye için en sağlıklı yol haritası: güçlü enerji alternatiflerini hızla devreye sokarak enerji açığını kapatmak, Suriye'deki varlığını kuzey sınır güvenliğine bağlı tutmak, İran üzerindeki olası güç boşluğunda PKK/PJAK genişlemesini önlemek, Körfez ile ekonomik ilişkileri pekiştirmek ve en önemlisi NATO çatısı altındaki konumunu kaybetmeden bağımsız bir diplomatik ses olarak tutumunu korumaktır.</p>
+
+    <div class="pullquote">
+      Tarihte büyük güçler birbirleriyle hesaplaştığında, ortadaki ülkeler ya kazanan tarafın parçası olmuş ya da hasar gören seyirci kalmıştır. Türkiye'nin tarihsel pratiği, ne birincisi ne de ikincisi olmak, sistematik olarak olmazsa olmaz hakem olmaktır.
+    </div>
+  </div>
+
+  <!-- KAYNAKLAR -->
+  <div class="sources-section">
+    <div class="sources-title">Kaynaklar ve Referanslar</div>
+
+    <div class="source-item">
+      <span class="source-num">1</span>
+      <span class="source-text">Anadolu Ajansı — "İran'a Yönelik ABD-İsrail Saldırıları ile İran'ın Misillemelerine Dünyadan Farklı Tepkiler Geldi" — <a href="https://www.aa.com.tr/tr/dunya/irana-yonelik-abd-israil-saldirilari-ile-iranin-misillemelerine-dunyadan-farkli-tepkiler-geldi/3843261">aa.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">2</span>
+      <span class="source-text">Hürriyet — "Son Dakika: ABD-İran Savaşında Son Durum: Hamaney Öldürüldü" (Canlı Blog) — <a href="https://www.hurriyet.com.tr/dunya/live-son-dakika-abd-iran-savasinda-son-durum-hamaney-olduruldu-43118959">hurriyet.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">3</span>
+      <span class="source-text">Milliyet — "Hamaney'in Ölümü Sonrası Peş Peşe Misillemeler" (Canlı Blog) — <a href="https://www.milliyet.com.tr/dunya/live-son-dakika-7546693">milliyet.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">4</span>
+      <span class="source-text">NTV Haber — "ABD ve İsrail'in İran Operasyonu. İran Doğruladı: Hamaney Öldü" — <a href="https://www.ntv.com.tr/dunya/son-dakika-abd-ve-israilin-iran-operasyonu-1713974">ntv.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">5</span>
+      <span class="source-text">Hürriyet — "Nükleer Tesisleri Vurulan İran'dan Misilleme! Katar'daki ABD Üslerine Füzeli Saldırı" (Haziran 2025) — <a href="https://www.hurriyet.com.tr/dunya/live-son-dakika-42849735">hurriyet.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">6</span>
+      <span class="source-text">OnurAkay — "Son Dakika: ABD-İsrail Hamaney Operasyonunun Detayları" — <a href="https://www.onurakay.com.tr/haber/son-dakika-abd-israil-hamaney-operasyonunun-detaylarini-acikladi">onurakay.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">7</span>
+      <span class="source-text">Karar — "Erdoğan: Yangın Daha Fazla Büyümeden Söndürülmeli" — <a href="https://www.karar.com/guncel-haberler/erdogan-yangin-daha-fazla-buyumeden-sondurulmeli-2033180">karar.com</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">8</span>
+      <span class="source-text">Halk TV — "Erdoğan'dan İran Açıklaması: Her Düzeyde Temaslarımızı Yoğunlaştıracağız" — <a href="https://halktv.com.tr/gundem/erdogandan-iran-aciklamasi-1012308h">halktv.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">9</span>
+      <span class="source-text">T24 — "İran Savaşı Türkiye İçin Hangi Riskleri Taşıyor?" (EDAM/Sinan Ülgen değerlendirmesi) — <a href="https://t24.com.tr/gundem/iran-savasi-turkiye-icin-hangi-riskleri-tasiyor,1303835">t24.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">10</span>
+      <span class="source-text">Referans Gazetesi — "Türkiye Ekonomisini Etkiler Mi İran-ABD-İsrail Savaşı? Hürmüz Boğazı Kapanırsa Ne Olur?" — <a href="https://www.referansgazetesi.com.tr/turkiye-ekonomisini-etkiler-mi-iran-abd-israil-savasi">referansgazetesi.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">11</span>
+      <span class="source-text">Ekonomim — "İran-ABD-İsrail Çatışmalarının Türkiye Ekonomisine Etkileri" — <a href="https://www.ekonomim.com/kose-yazisi/iran-abd-israil-catismalarinin-turkiye-ekonomisine-etkileri/878932">ekonomim.com</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">12</span>
+      <span class="source-text">Karamandan.com — "İran-ABD Çatışması Türkiye'yi Nasıl Etkiler? Enerji Krizi, Ekonomik Şok ve Göç Senaryosu" — <a href="https://www.karamandan.com/haber/27558013">karamandan.com</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">13</span>
+      <span class="source-text">Karar — "Ankara'dan İran Operasyonu Analizi: Trump'ın 'İsyan' Hesabı Tutmadı" — <a href="https://www.karar.com/dunya-haberleri/ankaradan-iran-operasyonu-analizi-trumpin-isyan-hesabi-tutmadi-2033130">karar.com</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">14</span>
+      <span class="source-text">Türkiye Görüş — "Çok Cepheli Savaş Riski ve Türkiye'nin Eksikleri" — <a href="https://www.turkiyegorus.com/cok-cepheli-savas-riski-ve-turkiyenin-eksikleri">turkiyegorus.com</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">15</span>
+      <span class="source-text">Cumhuriyet — "Trump ve Netanyahu Ateşle Oynuyor… Hedefteki Yeni Rakip Türkiye mi?" (Prof. Vali Nasr analizi) — <a href="https://www.cumhuriyet.com.tr/turkiye/trump-ve-netanyahu-atesle-oynuyor-2482724">cumhuriyet.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">16</span>
+      <span class="source-text">Halk TV — "Kürecik ve Katar'daki Türk Üssü Hedef Olur Mu?" — <a href="https://halktv.com.tr/makale/kurecik-ve-katardaki-turk-ussu-hedef-olur-mu-1011800">halktv.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">17</span>
+      <span class="source-text">T24 — "İran Savaşı: Türkiye'deki İncirlik Hava Üssü Neden Önemli?" — <a href="https://t24.com.tr/gundem/iran-savasi-turkiyedeki-incirlik-hava-ussu-neden-onemli,1303929">t24.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">18</span>
+      <span class="source-text">Anadolu Ajansı — "İran-İsrail Savaşı: İsrail Kamuoyu Ne Diyor?" — <a href="https://www.aa.com.tr/tr/analiz/iran-israil-savasi-israil-kamuoyu-ne-diyor/3604229">aa.com.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">19</span>
+      <span class="source-text">Dergipark (AKAD) — Muhammet Cemal Şahinoğlu, "Siyonist Stratejilerde Süreklilik ve Değişim: Oded Yinon Planı Üzerinden Bir Değerlendirme" — <a href="https://dergipark.org.tr/tr/pub/kilisiibfakademik/article/1733167">dergipark.org.tr</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">20</span>
+      <span class="source-text">TASAM — "ABD'nin Korku ve Endişe Stratejisi: Yeni Ortadoğu" — <a href="https://tasam.org/tr-TR/Icerik/234/abdnin_korku_ve_endise_stratejisi_yeni_ortadogu">tasam.org</a></span>
+    </div>
+
+    <div class="source-item">
+      <span class="source-num">21</span>
+      <span class="source-text">KapsamHaber — "Hürmüz Krizi Küresel Enerjiyi Sarsıyor: Türkiye Risk ile Fırsat Arasında" — <a href="https://www.kapsamhaber.com/hurmuz-krizi-kuresel-enerjiyi-sarsiyor/94573">kapsamhaber.com</a></span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
